@@ -34,7 +34,7 @@ I compared two truss layouts.
 
 ![Concept sketches]({{ "/assets/images/truss-bridge/concepts.png" | relative_url }})
 
-<!-- HW-1 initial sketches: handwritten scan goes here -->
+![Handwritten initial sketches and rigidity check]({{ "/assets/images/truss-bridge/hw1-geometry.jpg" | relative_url }})
 
 I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**, and it came out lighter than Truss B in my comparison.
 
@@ -50,7 +50,7 @@ The 30 kN load is split evenly between the two trusses, so each truss carries **
 The deck passes this load to the bottom joints: **2.5 kN** at each inner joint and **1.25 kN** at each end joint.
 The weight of the members is added at their end joints.
 
-<!-- HW-2 global FBD + reactions: handwritten scan goes here -->
+![Handwritten free-body diagram and support reactions]({{ "/assets/images/truss-bridge/hw2-loads.jpg" | relative_url }})
 
 ![Global FBD]({{ "/assets/images/truss-bridge/fbd-global.png" | relative_url }})
 
@@ -61,11 +61,11 @@ Because the truss and loads are symmetric: $$A_x = 0$$ and $$A_y = B_y = 7.58$$ 
 
 I used the method of joints, starting at L0, and checked the middle of the truss with the method of sections.
 
-<!-- HW-3 joint L0 + U1 FBDs and equilibrium: handwritten scan goes here -->
+![Handwritten method of joints at L0, L1 and U1]({{ "/assets/images/truss-bridge/hw3-joints.jpg" | relative_url }})
 
 ![Joint FBDs]({{ "/assets/images/truss-bridge/fbd-joints.png" | relative_url }})
 
-<!-- HW-4 method of sections: handwritten scan goes here -->
+![Handwritten method of sections at midspan]({{ "/assets/images/truss-bridge/hw4-sections.jpg" | relative_url }})
 
 I then solved all 21 members with a short Python script. Tension is positive.
 
@@ -89,7 +89,7 @@ The forces are small, so even the smallest standard tube (1" × 0.065", A = 123 
 What set the final size was **deflection** (see below): with every member at the smallest tube, the truss sagged 28.4 mm,
 over the 25 mm limit. Making the top chord one size bigger (1.25" × 0.065") brought it down to 24.9 mm.
 
-<!-- HW-5 stress checks: handwritten scan goes here -->
+![Handwritten stress checks]({{ "/assets/images/truss-bridge/hw5-stress.jpg" | relative_url }})
 
 Results for one half of the truss (the other half is the mirror image):
 
@@ -117,7 +117,7 @@ Then:
 
 $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
-<!-- HW-6 unit-load hand calc: handwritten scan goes here -->
+![Handwritten unit-load deflection calculation]({{ "/assets/images/truss-bridge/hw6-deflection.jpg" | relative_url }})
 
 ![Unit-load forces]({{ "/assets/images/truss-bridge/unit-load-forces.png" | relative_url }})
 
