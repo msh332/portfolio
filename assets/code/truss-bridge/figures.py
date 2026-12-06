@@ -227,24 +227,6 @@ ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=False
 ax.text(6, 2.75, "Material: 6061-T6 aluminum round tube, all members  •  Span 12 m  •  h = 2 m  •  "
         "Two trusses 2 m apart  •  Mass 70.3 kg (both trusses)", ha="center", fontsize=8.5)
 ax.set_xlim(-0.9, 12.9); ax.set_ylim(-0.8, 3.0)
-finish(ax, fig, "final-design.png", "Final design: aluminum Pratt pony truss")
+finish(ax, fig, "final-design.png", "Final design: aluminum Pratt truss")
 
-# 9. Bridge cross-section (end view) ----------------------------------------
-fig, ax = plt.subplots(figsize=(5, 3.8))
-for x in (0, 2):
-    ax.plot([x, x], [0, 2], color=INK, lw=3)
-    ax.add_patch(Circle((x, 2), 0.08, fc="#c8442c", ec=INK, zorder=3))
-    ax.add_patch(Circle((x, 0), 0.05, fc="#1f6fb4", ec=INK, zorder=3))
-ax.add_patch(Polygon([[0, 0.02], [2, 0.02], [2, 0.1], [0, 0.1]], fc="#d9c7a7", ec=INK))
-ax.text(1, 0.25, "deck + floor beam\n(load path to bottom-chord joints)", ha="center", fontsize=8)
-ax.annotate("", xy=(0, -0.3), xytext=(2, -0.3), arrowprops=dict(arrowstyle="<->"))
-ax.text(1, -0.45, "2.0 m width", ha="center", fontsize=9)
-ax.annotate("", xy=(-0.35, 0), xytext=(-0.35, 2), arrowprops=dict(arrowstyle="<->"))
-ax.text(-0.5, 1, "2.0 m", rotation=90, va="center", fontsize=9)
-for x in (0, 2):
-    ax.plot([x, 1 + (x - 1) * 0.5], [1.0, 0.1], color="#777", lw=1, ls="--")
-ax.text(1, 1.15, "knee braces\n(U-frame)", ha="center", fontsize=8, color="#555")
-ax.text(1, 2.3, "15 kN to each truss", ha="center", fontsize=9)
-ax.set_xlim(-0.8, 2.8); ax.set_ylim(-0.7, 2.5)
-finish(ax, fig, "cross-section.png", "End view (section through bridge)")
 print("done")
