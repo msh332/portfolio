@@ -5,6 +5,5 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I'm a sophomore studying Biomedical Engineering at Cornell. This portfolio collects my engineering
+projects, starting with the design of a lightweight aluminum truss footbridge for ENGRD 2020.

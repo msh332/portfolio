@@ -7,11 +7,11 @@
 
 
 # Site Settings
-title                    : Your Name
-name                     : Your Name
+title                    : Mia Hanna
+name                     : Mia Hanna
 # One line about you. It appears under your name on the home page, and it is
 # what search engines and messaging apps show when someone shares your link.
-description              : "Mechanical engineering student at Cornell. [What you like working on.]"
+description              : "Sophomore studying Biomedical Engineering at Cornell."
 
 # Theme and Style
 theme: jekyll-theme-minimal
