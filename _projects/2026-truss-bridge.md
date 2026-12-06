@@ -142,7 +142,7 @@ $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
 Mass = ρ × A × length for each group of members.
 
-<!-- HW-7 mass calc: handwritten scan goes here -->
+![Handwritten mass calculation]({{ "/assets/images/truss-bridge/hw7-mass.jpg" | relative_url }})
 
 | Group | Tube | Length (m) | Mass (kg) |
 |---|---|---|---|
