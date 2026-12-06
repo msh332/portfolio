@@ -7,7 +7,7 @@ technologies:
   - Python
 featured: true
 image: /assets/images/truss-bridge/final-design.png
-imagealt: Elevation of a 12 meter Pratt truss with a red top chord, blue bottom chord, green verticals and orange diagonals
+imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord, green verticals and orange diagonals
 ---
 
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
@@ -16,7 +16,7 @@ imagealt: Elevation of a 12 meter Pratt truss with a red top chord, blue bottom 
 ## Summary
 
 The goal was to design the two trusses for a 12 m pedestrian bridge using as little material as possible.
-My final design is a **Pratt truss, 2 m tall, made of aluminum tubes**. Both trusses together weigh **70.3 kg**.
+My final design is a **truss with verticals and diagonals, 2 m tall, made of aluminum tubes**. Both trusses together weigh **70.3 kg**.
 
 | Requirement | Required | My design |
 |---|---|---|
@@ -30,13 +30,13 @@ My final design is a **Pratt truss, 2 m tall, made of aluminum tubes**. Both tru
 
 ## Truss geometry
 
-I compared three common truss types.
+I compared two truss layouts.
 
 ![Concept sketches]({{ "/assets/images/truss-bridge/concepts.png" | relative_url }})
 
 <!-- HW-1 initial sketches: handwritten scan goes here -->
 
-I chose the **Pratt** truss. Its diagonals are in **tension**, so the long members can't buckle and can be thin.
+I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**. The long members can't buckle and can be thin. In Truss B, half of the long diagonals are in compression.
 
 - 6 panels of 2 m, so the diagonals are at 45°
 - Pin support at L0, roller at L6
@@ -155,17 +155,16 @@ Mass = ρ × A × length for each group of members.
 
 | # | Design | Mass (kg) | Deflection (mm) |
 |---|---|---|---|
-| 1 | Steel Pratt, h = 2.5 m (first guess) | 170.9 | 4.3 |
+| 1 | Truss A in steel, h = 2.5 m (first guess) | 170.9 | 4.3 |
 | 2 | Same truss in aluminum | 80.6 | 9.9 |
-| 3 | **Aluminum Pratt, h = 2.0 m (final)** | **70.3** | 14.3 |
-| – | Aluminum Howe, h = 2.0 m | 88.0 | 20.7 |
-| – | Aluminum Warren, h = 2.0 m | 109.3 | 14.0 |
+| 3 | **Truss A in aluminum, h = 2.0 m (final)** | **70.3** | 14.3 |
+| – | Truss B in aluminum, h = 2.0 m | 109.3 | 14.0 |
 
 - **Iteration 1 → 2:** Switching from steel to aluminum cut the weight in half. The forces are small, so member sizes were set
   by buckling and minimum sizes, not strength, and the lighter material won.
 - **Iteration 2 → 3:** Making the truss shorter (2.5 m → 2 m) made it lighter. The verticals and diagonals got shorter, so they
   needed less material to avoid buckling.
-- The Howe and Warren trusses were heavier because more of their long members are in compression.
+- Truss B was heavier because half of its long diagonals are in compression.
 
 ![Iteration comparison]({{ "/assets/images/truss-bridge/iterations.png" | relative_url }})
 
@@ -173,7 +172,7 @@ Mass = ρ × A × length for each group of members.
 
 ![Final design]({{ "/assets/images/truss-bridge/final-design.png" | relative_url }})
 
-Two 12 m Pratt trusses, 2 m tall, in 6061-T6 aluminum tubes:
+Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
 - **Top chord and end posts:** 2.5" × 0.125" tube
 - **Bottom chord:** 1" × 0.065" tube

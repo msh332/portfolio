@@ -60,15 +60,14 @@ def finish(ax, fig, name, title=None):
 
 
 # 1. Concept sketches --------------------------------------------------------
-fig, axs = plt.subplots(3, 1, figsize=(8, 6.6))
-for ax, kind, note in zip(axs, ["Pratt", "Howe", "Warren"],
-        ["diagonals slope toward midspan, so they carry tension; verticals carry compression",
-         "diagonals slope away from midspan, so the long diagonals carry compression",
-         "no verticals; diagonals alternate between tension and compression"]):
+fig, axs = plt.subplots(2, 1, figsize=(8, 4.6))
+for ax, kind, note in zip(axs, ["Pratt", "Warren"],
+        ["verticals + diagonals sloping toward the middle (diagonals in tension)",
+         "triangles only, no verticals (diagonals alternate tension / compression)"]):
     nd, mm, gg, bb = geometry(kind, 2.5)
     draw_truss(ax, nd, mm)
     supports(ax, nd, bb[0], bb[-1])
-    ax.set_title(f"{kind} truss: {note}", loc="left", fontsize=10)
+    ax.set_title(f"{'Truss A' if kind == 'Pratt' else 'Truss B'}: {note}", loc="left", fontsize=10)
     ax.set_aspect("equal"); ax.axis("off"); ax.set_ylim(-0.7, 2.8)
 fig.tight_layout(); fig.savefig(OUT + "concepts.png", dpi=170, bbox_inches="tight"); plt.close(fig)
 
@@ -92,7 +91,7 @@ ax.plot([10, 12.8], [2, 2], ls=":", c="#999", lw=0.8); ax.plot([12, 12.8], [0, 0
 ax.text(1.0, 1.2, "45°", fontsize=8, color="#555")
 ax.text(-0.55, -0.35, "Pin", ha="center", fontsize=8); ax.text(12.6, -0.35, "Roller", ha="center", fontsize=8)
 ax.set_xlim(-0.8, 13.4); ax.set_ylim(-1.8, 2.6)
-finish(ax, fig, "dimensioned-drawing.png", "Pratt truss, one of two identical trusses, elevation")
+finish(ax, fig, "dimensioned-drawing.png", "Truss A (chosen), one of two identical trusses")
 
 # 3. FBD of whole truss ------------------------------------------------------
 fig, ax = plt.subplots(figsize=(10, 4.4))
@@ -195,9 +194,9 @@ for kind, h, mat in itertools.product(["Pratt", "Howe", "Warren"], [2.0, 2.5, 3.
 json.dump(rows, open("out/iterations.json", "w"), indent=1)
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
 for ax, mat in zip(axs, MATERIALS):
-    for kind, mk, c in (("Pratt", "o", "#1f6fb4"), ("Howe", "s", "#e08a1e"), ("Warren", "^", "#4a9a5b")):
+    for kind, lab, mk, c in (("Pratt", "Truss A", "o", "#1f6fb4"), ("Warren", "Truss B", "^", "#4a9a5b")):
         r = [x for x in rows if x["kind"] == kind and x["mat"] == mat]
-        ax.plot([x["h"] for x in r], [x["mass"] for x in r], marker=mk, color=c, label=kind)
+        ax.plot([x["h"] for x in r], [x["mass"] for x in r], marker=mk, color=c, label=lab)
     ax.set_title(mat, fontsize=10); ax.set_xlabel("Truss height h (m)"); ax.grid(alpha=0.3)
     ax.set_xticks([2.0, 2.5, 3.0]); ax.spines[["top", "right"]].set_visible(False)
 axs[0].set_ylabel("Mass of both trusses (kg)"); axs[0].legend(frameon=False)
@@ -227,6 +226,6 @@ ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=False
 ax.text(6, 2.75, "Material: 6061-T6 aluminum round tube, all members  •  Span 12 m  •  h = 2 m  •  "
         "Two trusses 2 m apart  •  Mass 70.3 kg (both trusses)", ha="center", fontsize=8.5)
 ax.set_xlim(-0.9, 12.9); ax.set_ylim(-0.8, 3.0)
-finish(ax, fig, "final-design.png", "Final design: aluminum Pratt truss")
+finish(ax, fig, "final-design.png", "Final design: aluminum truss")
 
 print("done")
