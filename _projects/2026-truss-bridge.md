@@ -60,6 +60,8 @@ at 45° when h = 2 m, and every deck floor beam lands on a joint, so the load on
 
 ![Concept sketches]({{ "/assets/images/truss-bridge/concepts.png" | relative_url }})
 
+<!-- HW-1 initial sketches: handwritten scan goes here -->
+
 **Determinacy and rigidity check (Pratt):** j = 12 joints, m = 21 members, r = 3 reactions →
 m + r = 24 = 2j. The truss is statically determinate and made entirely of triangles, so it is rigid.
 
@@ -84,6 +86,8 @@ For the final design the self-weight is 0.345 kN per truss, about 2.3% of the pe
 
 ![Global FBD]({{ "/assets/images/truss-bridge/fbd-global.png" | relative_url }})
 
+<!-- HW-2 global FBD + reactions: handwritten scan goes here -->
+
 **Support reactions (whole truss):**
 
 - $$\Sigma F_x = 0 \Rightarrow A_x = 0$$, since there are no horizontal loads.
@@ -93,6 +97,8 @@ For the final design the self-weight is 0.345 kN per truss, about 2.3% of the pe
 ![Joint FBDs]({{ "/assets/images/truss-bridge/fbd-joints.png" | relative_url }})
 
 ## Member-force analysis
+
+<!-- HW-3 joint L0 + U1 FBDs and equilibrium: handwritten scan goes here -->
 
 ### Hand check at joint L0 (Given / Find / Plan / Solution / Reflection)
 
@@ -108,6 +114,8 @@ $$\Sigma F_x = 0:\quad F_{L0L1} + F_{L0U1}\cos 45^\circ = 0 \;\Rightarrow\; F_{L
 
 - **Reflection:** The inclined end post pushes on the support and the bottom chord pulls on it, which is what you
   expect at the end of a simply supported truss.
+
+<!-- HW-4 method of sections: handwritten scan goes here -->
 
 ### Hand check at midspan (method of sections, pedestrian load only)
 
@@ -141,6 +149,8 @@ also doesn't rust in a wet gorge.
 
 **Cross-section.** Round tubes are the best shape for compression members because they have the same radius of gyration
 in every direction, so they have no weak buckling axis. They also use material efficiently for the moment of inertia they provide. I chose from standard aluminum tube sizes (1"–4" OD, 0.065"–0.250" wall).
+
+<!-- HW-5 stress and buckling checks: handwritten scan goes here -->
 
 **Sample buckling check: end post L0U1**, 63.5 × 3.18 mm tube, L = 2.828 m:
 
@@ -220,6 +230,8 @@ The largest deflection is at midspan joint L3:
 | L4U5 | 2.828 | 156 | +5.43 | +0.707 | 1.009 |
 | **Sum** | | | | | **14.30** |
 
+<!-- HW-6 unit-load hand calc: handwritten scan goes here -->
+
 **δ<sub>L3</sub> = 14.3 mm < 25 mm ✓** (about span/839). I checked this number with an independent
 direct-stiffness (matrix) solution of the same truss, which gave the same deflection to 0.001 mm.
 
@@ -235,6 +247,8 @@ direct-stiffness (matrix) solution of the same truss, which gave the same deflec
 | Diagonals | 1.25" OD x 0.065" wall (31.8 × 1.65 mm) | 4 | 11.31 | 4.77 |
 | **One truss** | | 21 | 46.97 | **35.2** |
 | **Bridge (2 trusses)** | | 42 | 93.94 | **70.3** |
+
+<!-- HW-7 mass calc: handwritten scan goes here -->
 
 Mass = Σ ρ A L. This total covers the truss members only. The deck, floor beams, gusset plates and bolts were outside the
 scope of this problem; a common allowance is +10–15% for connections.
