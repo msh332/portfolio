@@ -32,8 +32,6 @@ overhead bracing, so the 2.0 m height doesn't limit headroom.
 | Supports / structure | Pin + roller, planar, pin-jointed, symmetric, rigid | Yes (m + r = 2j, fully triangulated) |
 | **Total truss mass** | minimize | **70.3 kg** (two trusses) |
 
-![Final design]({{ "/assets/images/truss-bridge/final-design.png" | relative_url }})
-
 ## Design objectives and approach
 
 1. Meet every specification above with a factor of safety of at least 2 against **yielding** (tension members)
