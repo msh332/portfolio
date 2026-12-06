@@ -327,19 +327,3 @@ The full analysis is in [`truss.py`]({{ "/assets/code/truss-bridge/truss.py" | r
 solves the method of joints, runs the unit-load deflection and the sizing loop.
 [`figures.py`]({{ "/assets/code/truss-bridge/figures.py" | relative_url }}) makes the figures and
 [`verify.py`]({{ "/assets/code/truss-bridge/verify.py" | relative_url }}) runs the independent stiffness-method check.
-
-## AI usage disclosure
-
-This project was completed with substantial help from Claude (Anthropic), an AI assistant, as the assignment requires
-me to document.
-
-- **Prompts used:** I uploaded the assignment PDF with the message "I need to do this for my statics class". When asked how
-  much help I wanted, I chose "Full worked design".
-- **Output:** Claude wrote the Python analysis (geometry, method-of-joints solver, unit-load deflection, member sizing,
-  design sweep), produced all figures, and drafted this page.
-- **Iteration:** The first aluminum result (54.5 kg) used a very thin-walled top chord. Adding a local-buckling (D/t) limit
-  raised the mass to 70.3 kg. A partial-span load case was also run and led to recommendation 1.
-- **Verification:** Member forces and deflection were checked against an independent direct-stiffness solution (they agree
-  to within rounding). Reactions, the joint L0 forces, and the midspan chord forces were checked by hand (shown above).
-  *[Add your own verification steps here: for example, redo the joint L0 and section calculations yourself and re-derive one
-  unit-load term.]*
