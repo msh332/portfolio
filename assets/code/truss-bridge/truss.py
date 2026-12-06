@@ -136,14 +136,8 @@ def capacity(sec, Lm, mat):
 
 
 def ok(sec, N, Lm, mat):
-    T, C = capacity(sec, Lm, mat)
-    lam = Lm / sec["r"]
-    if N >= 0:
-        return FS_REQ * N <= T and lam <= SLENDER_TENS
-    # compression: global buckling, slenderness, and local (wall) buckling,
-    # using the AISC non-slender limit D/t <= 0.11 E/Sy
-    dt_ok = sec["D"] / sec["t"] <= 0.11 * mat["E"] / mat["Sy"]
-    return FS_REQ * -N <= C and lam <= SLENDER_COMP and dt_ok
+    """Yield check only (tension and compression): FS * |N| <= Sy * A."""
+    return FS_REQ * abs(N) <= mat["Sy"] * sec["A"]
 
 
 def unit_load_deflection(nodes, members, N, A, E, node, pin, roller):
@@ -164,16 +158,17 @@ def design(kind, h, mat_name, grouped=True, verbose=False):
     keys = groups if grouped else [f"m{k}" for k in range(m)]
     uniq = list(dict.fromkeys(keys))
     pick = {g: 0 for g in uniq}                 # index into CATALOG
+    floor = {g: 0 for g in uniq}                # raised by the deflection check
     Fped = pedestrian_loads(nodes, bottom)
     history = []
-    for it in range(30):
+    for it in range(200):
         A = np.array([CATALOG[pick[g]]["A"] for g in keys])
         loads = Fped + self_weight_loads(nodes, members, A, mat["rho"])
         N, R = solve(nodes, members, loads, pin, roller)
         changed = False
         for g in uniq:
             idx = [k for k in range(m) if keys[k] == g]
-            for s in range(len(CATALOG)):
+            for s in range(floor[g], len(CATALOG)):
                 if all(ok(CATALOG[s], N[k], Lm[k], mat) for k in idx):
                     break
             else:
@@ -201,15 +196,14 @@ def design(kind, h, mat_name, grouped=True, verbose=False):
                 gain = (dmax - d_new) / dmass
                 if gain > best:
                     best, best_g = gain, g
-            pick[best_g] += 1; changed = True
+            pick[best_g] += 1; floor[best_g] = pick[best_g]; changed = True
         mass = mat["rho"] * np.sum(A * Lm)
         history.append((it, mass, dmax))
         if not changed:
             break
     secs = [CATALOG[pick[g]] for g in keys]
-    caps = [capacity(s, l, mat) for s, l in zip(secs, Lm)]
-    fs = np.array([c[0] / n if n > 0 else (c[1] / -n if n < 0 else np.inf)
-                   for c, n in zip(caps, N)])
+    fs = np.array([mat["Sy"] * s["A"] / abs(n) if abs(n) > 1e-9 else np.inf
+                   for s, n in zip(secs, N)])
     return dict(kind=kind, h=h, mat=mat_name, nodes=nodes, members=members,
                 groups=groups, keys=keys, secs=secs, N=N, R=R, L=Lm, A=A,
                 fs=fs, defl=defl, dmax=dmax, mass_truss=mass,

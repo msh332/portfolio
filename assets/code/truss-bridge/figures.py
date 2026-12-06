@@ -200,15 +200,15 @@ for ax, mat in zip(axs, MATERIALS):
     ax.set_title(mat, fontsize=10); ax.set_xlabel("Truss height h (m)"); ax.grid(alpha=0.3)
     ax.set_xticks([2.0, 2.5, 3.0]); ax.spines[["top", "right"]].set_visible(False)
 axs[0].set_ylabel("Mass of both trusses (kg)"); axs[0].legend(frameon=False)
-axs[0].annotate("Final design\n70.3 kg", xy=(2.0, final["mass_bridge"]), xytext=(2.25, 30),
+axs[0].annotate(f"Final design\n{final['mass_bridge']:.1f} kg", xy=(2.0, final["mass_bridge"]), xytext=(2.2, 70),
                 arrowprops=dict(arrowstyle="->"), fontsize=9)
-axs[0].set_ylim(0, 230)
+axs[0].set_ylim(0, 130)
 fig.tight_layout(); fig.savefig(OUT + "iterations.png", dpi=170, bbox_inches="tight"); plt.close(fig)
 
 # 8. Final design drawing ---------------------------------------------------
 fig, ax = plt.subplots(figsize=(10, 5.0))
 gcol = {"Top chord": "#c8442c", "Bottom chord": "#1f6fb4", "Verticals": "#4a9a5b", "Diagonals": "#e08a1e"}
-glw = {"Top chord": 5, "Bottom chord": 2.2, "Verticals": 2.6, "Diagonals": 2.6}
+glw = {"Top chord": 3.4, "Bottom chord": 2.4, "Verticals": 2.4, "Diagonals": 2.4}
 draw_truss(ax, nodes, members, [gcol[g] for g in final["groups"]], [glw[g] for g in final["groups"]])
 supports(ax, nodes, 0, 6)
 for k, (x, y) in enumerate(nodes):
@@ -224,7 +224,7 @@ for g in ["Top chord", "Bottom chord", "Verticals", "Diagonals"]:
                   f"({s['D']*1e3:.1f} × {s['t']*1e3+1e-6:.2f} mm)")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=False, fontsize=8.5)
 ax.text(6, 2.75, "Material: 6061-T6 aluminum round tube, all members  •  Span 12 m  •  h = 2 m  •  "
-        "Two trusses 2 m apart  •  Mass 70.3 kg (both trusses)", ha="center", fontsize=8.5)
+        f"Two trusses 2 m apart  •  Mass {final['mass_bridge']:.1f} kg (both trusses)", ha="center", fontsize=8.5)
 ax.set_xlim(-0.9, 12.9); ax.set_ylim(-0.8, 3.0)
 finish(ax, fig, "final-design.png", "Final design: aluminum truss")
 

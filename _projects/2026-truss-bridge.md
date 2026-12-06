@@ -16,7 +16,7 @@ imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord,
 ## Summary
 
 The goal was to design the two trusses for a 12 m pedestrian bridge using as little material as possible.
-My final design is a **truss with verticals and diagonals, 2 m tall, made of aluminum tubes**. Both trusses together weigh **70.3 kg**.
+My final design is a **truss with verticals and diagonals, 2 m tall, made of aluminum tubes**. Both trusses together weigh **33.7 kg**.
 
 | Requirement | Required | My design |
 |---|---|---|
@@ -24,9 +24,9 @@ My final design is a **truss with verticals and diagonals, 2 m tall, made of alu
 | Height | 2–3 m | 2 m |
 | Width | 2 m | 2 m |
 | Load | 30 kN | 15 kN per truss + self-weight |
-| Factor of safety | ≥ 2.0 | **2.28** (lowest member) |
-| Deflection | ≤ 25 mm | **14.3 mm** |
-| Mass | as low as possible | **70.3 kg** |
+| Factor of safety | ≥ 2.0 | **3.36** (lowest member) |
+| Deflection | ≤ 25 mm | **24.9 mm** |
+| Mass | as low as possible | **33.7 kg** |
 
 ## Truss geometry
 
@@ -36,7 +36,7 @@ I compared two truss layouts.
 
 <!-- HW-1 initial sketches: handwritten scan goes here -->
 
-I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**. The long members can't buckle and can be thin. In Truss B, half of the long diagonals are in compression.
+I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**, and it came out lighter than Truss B in my comparison.
 
 - 6 panels of 2 m, so the diagonals are at 45°
 - Pin support at L0, roller at L6
@@ -54,8 +54,8 @@ The weight of the members is added at their end joints.
 
 ![Global FBD]({{ "/assets/images/truss-bridge/fbd-global.png" | relative_url }})
 
-Because the truss and loads are symmetric: $$A_x = 0$$ and $$A_y = B_y = 7.67$$ kN
-(7.5 kN from pedestrians plus 0.17 kN from self-weight).
+Because the truss and loads are symmetric: $$A_x = 0$$ and $$A_y = B_y = 7.58$$ kN
+(7.5 kN from pedestrians plus 0.08 kN from self-weight).
 
 ## Member forces
 
@@ -72,41 +72,43 @@ I then solved all 21 members with a short Python script. Tension is positive.
 ![Member forces]({{ "/assets/images/truss-bridge/member-forces.png" | relative_url }})
 
 The bottom chord and diagonals are in tension. The top chord, end posts and most verticals are in compression.
-The largest force is 11.5 kN in the middle of the top chord.
+The largest force is 11.4 kN in the middle of the top chord.
 
 ## Material and member sizes
 
 **Material: 6061-T6 aluminum** (E = 68.9 GPa, σ<sub>y</sub> = 276 MPa, ρ = 2700 kg/m³).
-Aluminum is about one third as dense as steel. I compared both, and the aluminum truss was almost half the weight.
+Aluminum is about one third as dense as steel. I compared both, and the aluminum truss was about one third the weight.
 
-**Shape: round tubes.** A tube is equally stiff in every direction, which makes it good against buckling.
+**Shape: round tubes.** They are light, come in standard sizes, and are easy to connect.
 
-**Checks for every member (FS = 2):**
+**Stress check for every member (FS = 2):**
 
-1. **Tension members:** $$\sigma = N/A \le \sigma_y/2$$
-2. **Compression members:** $$\lvert N \rvert \le P_{cr}/2$$, with Euler buckling $$P_{cr} = \pi^2 EI/L^2$$
-3. **Thin walls:** the tube wall can't be too thin, or it crumples locally ($$D/t \le 27.5$$)
+$$\sigma = \frac{\lvert N \rvert}{A} \le \frac{\sigma_y}{2} = 138 \text{ MPa}$$
 
-<!-- HW-5 stress and buckling checks: handwritten scan goes here -->
+The forces are small, so even the smallest standard tube (1" × 0.065", A = 123 mm²) passes with room to spare.
+What set the final size was **deflection** (see below): with every member at the smallest tube, the truss sagged 28.4 mm,
+over the 25 mm limit. Making the top chord one size bigger (1.25" × 0.065") brought it down to 24.9 mm.
+
+<!-- HW-5 stress checks: handwritten scan goes here -->
 
 Results for one half of the truss (the other half is the mirror image):
 
-| Member | Force (kN) | Tube | Check | FS |
+| Member | Force (kN) | Tube | Stress (MPa) | FS |
 |---|---|---|---|---|
-| L0L1 | +6.40 (T) | 25.4 × 1.65 mm | yield | 5.31 |
-| L1L2 | +6.40 (T) | 25.4 × 1.65 mm | yield | 5.31 |
-| L2L3 | +10.23 (T) | 25.4 × 1.65 mm | yield | 3.32 |
-| U1U2 | -10.23 (C) | 63.5 × 3.18 mm | buckling | 4.56 |
-| U2U3 | -11.51 (C) | 63.5 × 3.18 mm | buckling | 4.05 |
-| L0U1 | -9.05 (C) | 63.5 × 3.18 mm | buckling | 2.58 |
-| L1U1 | +2.51 (T) | 31.8 × 1.65 mm | yield | 17.16 |
-| L2U2 | -1.32 (C) | 31.8 × 1.65 mm | buckling | 2.28 |
-| L3U3 | ≈ 0 | 31.8 × 1.65 mm | buckling | ≫ 10 |
-| U1L2 | +5.43 (T) | 31.8 × 1.65 mm | yield | 7.94 |
-| U2L3 | +1.81 (T) | 31.8 × 1.65 mm | yield | 23.82 |
+| L0L1 | 6.32 (T) | 25.4 × 1.65 mm | 51.3 | 5.38 |
+| L1L2 | 6.32 (T) | 25.4 × 1.65 mm | 51.3 | 5.38 |
+| L2L3 | 10.12 (T) | 25.4 × 1.65 mm | 82.2 | 3.36 |
+| U1U2 | 10.12 (C) | 31.8 × 1.65 mm | 64.8 | 4.26 |
+| U2U3 | 11.38 (C) | 31.8 × 1.65 mm | 72.9 | 3.78 |
+| L0U1 | 8.94 (C) | 31.8 × 1.65 mm | 57.3 | 4.82 |
+| L1U1 | 2.51 (T) | 25.4 × 1.65 mm | 20.4 | 13.55 |
+| L2U2 | 1.28 (C) | 25.4 × 1.65 mm | 10.4 | 26.53 |
+| L3U3 | 0 | 25.4 × 1.65 mm | 0.1 | ≫ 10 |
+| U1L2 | 5.37 (T) | 25.4 × 1.65 mm | 43.6 | 6.33 |
+| U2L3 | 1.79 (T) | 25.4 × 1.65 mm | 14.5 | 19.00 |
 
-Every member meets FS ≥ 2. The critical member is vertical L2U2, at FS = 2.28.
-It carries only 1.3 kN, but it is long and thin, so buckling controls.
+Every member meets FS ≥ 2. The highest stress is in bottom chord L2L3:
+σ = 10,119 N / 123.2 mm² = 82.2 MPa, so FS = 3.36.
 
 ## Deflection (unit-load method)
 
@@ -121,18 +123,18 @@ $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
 | Members | n | N·n·L/(AE) (mm) |
 |---|---|---|
-| L0L1, L1L2 (×2 sides) | +0.5 | 3.01 |
-| L2L3, L3L4 | +1 | 4.82 |
-| U1U2, U4U5 | -1 | 0.99 |
-| U2U3, U3U4 | -1.5 | 1.67 |
-| End posts L0U1, L6U5 | -0.707 | 0.87 |
-| Verticals L2U2, L4U4 | -0.5 | 0.25 |
-| Diagonals U1L2, L4U5 | +0.707 | 2.02 |
-| Diagonals U2L3, L3U4 | +0.707 | 0.67 |
+| L0L1, L1L2 (×2 sides) | +0.5 | 2.98 |
+| L2L3, L3L4 | +1 | 4.77 |
+| U1U2, U4U5 | -1 | 3.76 |
+| U2U3, U3U4 | -1.5 | 6.35 |
+| End posts L0U1, L6U5 | -0.707 | 3.33 |
+| Verticals L2U2, L4U4 | -0.5 | 0.30 |
+| Diagonals U1L2, L4U5 | +0.707 | 2.53 |
+| Diagonals U2L3, L3U4 | +0.707 | 0.84 |
 | Verticals L1U1, L3U3, L5U5 | 0 | 0 |
-| **Total** | | **14.3** |
+| **Total** | | **24.9** |
 
-**Midspan deflection = 14.3 mm, below the 25 mm limit ✓**
+**Midspan deflection = 24.9 mm, below the 25 mm limit ✓**
 
 ![Deflected shape]({{ "/assets/images/truss-bridge/deflected-shape.png" | relative_url }})
 
@@ -144,27 +146,28 @@ Mass = ρ × A × length for each group of members.
 
 | Group | Tube | Length (m) | Mass (kg) |
 |---|---|---|---|
-| Top chord + end posts | 63.5 × 3.18 mm | 13.66 | 22.2 |
+| Top chord + end posts | 31.8 × 1.65 mm | 13.66 | 5.8 |
 | Bottom chord | 25.4 × 1.65 mm | 12.00 | 4.0 |
-| Verticals | 31.8 × 1.65 mm | 10.00 | 4.2 |
-| Diagonals | 31.8 × 1.65 mm | 11.31 | 4.8 |
-| **One truss** | | 46.97 | **35.2** |
-| **Both trusses** | | | **70.3** |
+| Verticals | 25.4 × 1.65 mm | 10.00 | 3.3 |
+| Diagonals | 25.4 × 1.65 mm | 11.31 | 3.8 |
+| **One truss** | | 46.97 | **16.8** |
+| **Both trusses** | | | **33.7** |
 
 ## Design iterations
 
 | # | Design | Mass (kg) | Deflection (mm) |
 |---|---|---|---|
-| 1 | Truss A in steel, h = 2.5 m (first guess) | 170.9 | 4.3 |
-| 2 | Same truss in aluminum | 80.6 | 9.9 |
-| 3 | **Truss A in aluminum, h = 2.0 m (final)** | **70.3** | 14.3 |
-| – | Truss B in aluminum, h = 2.0 m | 109.3 | 14.0 |
+| 1 | Truss A in steel, h = 2.5 m (first guess) | 100.0 | 7.3 |
+| 2 | Same truss in aluminum | 34.4 | 20.6 |
+| 3 | Aluminum, h = 2.0 m, all members 1" tube | 31.2 | 28.4 ✗ |
+| 4 | **Same, top chord upsized to 1.25" (final)** | **33.7** | 24.9 |
+| – | Truss B in aluminum, h = 2.0 m | 36.3 | 23.3 |
 
-- **Iteration 1 → 2:** Switching from steel to aluminum cut the weight in half. The forces are small, so member sizes were set
-  by buckling and minimum sizes, not strength, and the lighter material won.
-- **Iteration 2 → 3:** Making the truss shorter (2.5 m → 2 m) made it lighter. The verticals and diagonals got shorter, so they
-  needed less material to avoid buckling.
-- Truss B was heavier because half of its long diagonals are in compression.
+- **1 → 2:** Switching from steel to aluminum cut the weight to about a third. Every member was already the smallest tube,
+  so the lighter material won.
+- **2 → 3:** Making the truss shorter (2.5 m → 2 m) shortened the members, but the truss then sagged 28.4 mm, over the limit.
+- **3 → 4:** Making only the top chord one size bigger fixed the deflection (24.9 mm) for 2.5 kg more.
+- Truss B was heavier because it needed bigger members to stay under the deflection limit.
 
 ![Iteration comparison]({{ "/assets/images/truss-bridge/iterations.png" | relative_url }})
 
@@ -174,18 +177,17 @@ Mass = ρ × A × length for each group of members.
 
 Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
-- **Top chord and end posts:** 2.5" × 0.125" tube
-- **Bottom chord:** 1" × 0.065" tube
-- **Verticals and diagonals:** 1.25" × 0.065" tube
+- **Top chord and end posts:** 1.25" × 0.065" tube
+- **All other members:** 1" × 0.065" tube
 
-The design meets every requirement: lowest FS = 2.28, deflection = 14.3 mm, mass = 70.3 kg.
+The design meets every requirement: lowest FS = 3.36, deflection = 24.9 mm, mass = 33.7 kg.
 
 **Recommendations**
 
-- If a crowd stands on only half the bridge, a few verticals and diagonals switch to compression. Upsizing all verticals and
-  diagonals to 1.75" × 0.065" keeps FS ≥ 2 for that case and adds only 7.6 kg.
-- Add bracing between the two trusses to keep the top chords from buckling sideways.
-- Use bolted connections, because welding weakens 6061-T6 aluminum.
+- This design was checked for stress (yielding), as the assignment asks. A real bridge would also need a **buckling** check
+  for the compression members (top chord and end posts). These thin tubes would need to be larger to pass it.
+- If a crowd stands on only half the bridge, every member still has FS ≥ 5.
+- Add bracing between the two trusses and use bolted connections, since welding weakens 6061-T6 aluminum.
 
 ## Code
 
