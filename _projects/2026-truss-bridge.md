@@ -4,7 +4,7 @@ title: Pedestrian Truss Bridge Design
 description: ENGRD 2020 portfolio problem. A lightweight 12 m aluminum truss footbridge
 technologies:
   - Statics
-  - Python
+  - Unit-load method
 featured: true
 image: /assets/images/truss-bridge/final-design.png
 imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord, green verticals and orange diagonals
@@ -16,7 +16,7 @@ imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord,
 ## Summary
 
 The goal was to design the two trusses for a 12 m pedestrian bridge using as little material as possible.
-My final design is a **truss with verticals and diagonals, 2 m tall, made of aluminum tubes**. Both trusses together weigh **33.7 kg**.
+My final design is a truss with verticals and diagonals, 2 m tall, made of aluminum tubes. Both trusses together weigh 33.7 kg.
 
 | Requirement | Required | My design |
 |---|---|---|
@@ -24,9 +24,9 @@ My final design is a **truss with verticals and diagonals, 2 m tall, made of alu
 | Height | 2–3 m | 2 m |
 | Width | 2 m | 2 m |
 | Load | 30 kN | 15 kN per truss + self-weight |
-| Factor of safety | ≥ 2.0 | **3.36** (lowest member) |
-| Deflection | ≤ 25 mm | **24.9 mm** |
-| Mass | as low as possible | **33.7 kg** |
+| Factor of safety | ≥ 2.0 | 3.36 (lowest member) |
+| Deflection | ≤ 25 mm | 24.9 mm |
+| Mass | as low as possible | 33.7 kg |
 
 ## Truss geometry
 
@@ -34,18 +34,18 @@ I compared two truss layouts.
 
 ![Handwritten initial sketches and rigidity check]({{ "/assets/images/truss-bridge/hw1-geometry.jpg" | relative_url }})
 
-I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**, and it came out lighter than Truss B in my comparison.
+I chose Truss A. Its diagonals slope down toward the middle, so they are in tension, and it came out lighter than Truss B in my comparison.
 
 - 6 panels of 2 m, so the diagonals are at 45°
 - Pin support at L0, roller at L6
-- **Rigidity check:** m + r = 21 + 3 = 24 = 2j (j = 12), so the truss is statically determinate and rigid
+- Rigidity check: m + r = 21 + 3 = 24 = 2j (j = 12), so the truss is statically determinate and rigid
 
 ![Dimensioned drawing]({{ "/assets/images/truss-bridge/dimensioned-drawing.png" | relative_url }})
 
 ## Loads and reactions
 
-The 30 kN load is split evenly between the two trusses, so each truss carries **15 kN = 1.25 kN/m**.
-The deck passes this load to the bottom joints: **2.5 kN** at each inner joint and **1.25 kN** at each end joint.
+The 30 kN load is split evenly between the two trusses, so each truss carries 15 kN = 1.25 kN/m.
+The deck passes this load to the bottom joints: 2.5 kN at each inner joint and 1.25 kN at each end joint.
 The weight of the members is added at their end joints.
 
 ![Handwritten free-body diagram and support reactions]({{ "/assets/images/truss-bridge/hw2-loads.jpg" | relative_url }})
@@ -65,7 +65,7 @@ I used the method of joints, starting at L0, and checked the middle of the truss
 
 ![Handwritten method of sections at midspan]({{ "/assets/images/truss-bridge/hw4-sections.jpg" | relative_url }})
 
-I then solved all 21 members with a short Python script. The diagram shows which members are in tension and which are in compression.
+I then solved the rest of the 21 members the same way. The diagram shows which members are in tension and which are in compression.
 
 ![Members in tension and compression]({{ "/assets/images/truss-bridge/hw-tension-compression.jpg" | relative_url }})
 
@@ -75,17 +75,17 @@ The largest force is 11.4 kN in the middle of the top chord.
 
 ## Material and member sizes
 
-**Material: 6061-T6 aluminum** (E = 68.9 GPa, σ<sub>y</sub> = 276 MPa, ρ = 2700 kg/m³).
+Material: 6061-T6 aluminum (E = 68.9 GPa, σ<sub>y</sub> = 276 MPa, ρ = 2700 kg/m³).
 Aluminum is about one third as dense as steel. I compared both, and the aluminum truss was about one third the weight.
 
-**Shape: round tubes.** They are light, come in standard sizes, and are easy to connect.
+Shape: round tubes. They are light, come in standard sizes, and are easy to connect.
 
-**Stress check for every member (FS = 2):**
+Stress check for every member (FS = 2):
 
 $$\sigma = \frac{\lvert N \rvert}{A} \le \frac{\sigma_y}{2} = 138 \text{ MPa}$$
 
 The forces are small, so even the smallest standard tube (1" × 0.065", A = 123 mm²) passes with room to spare.
-What set the final size was **deflection** (see below): with every member at the smallest tube, the truss sagged 28.4 mm,
+What set the final size was deflection (see below): with every member at the smallest tube, the truss sagged 28.4 mm,
 over the 25 mm limit. Making the top chord one size bigger (1.25" × 0.065") brought it down to 24.9 mm.
 
 ![Handwritten stress checks]({{ "/assets/images/truss-bridge/hw5-stress.jpg" | relative_url }})
@@ -131,9 +131,9 @@ $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 | Diagonals U1L2, L4U5 | +0.707 | 2.53 |
 | Diagonals U2L3, L3U4 | +0.707 | 0.84 |
 | Verticals L1U1, L3U3, L5U5 | 0 | 0 |
-| **Total** | | **24.9** |
+| Total | | 24.9 |
 
-**Midspan deflection = 24.9 mm, below the 25 mm limit ✓**
+Midspan deflection = 24.9 mm, below the 25 mm limit ✓
 
 ## Mass
 
@@ -147,8 +147,8 @@ Mass = ρ × A × length for each group of members.
 | Bottom chord | 25.4 × 1.65 mm | 12.00 | 4.0 |
 | Verticals | 25.4 × 1.65 mm | 10.00 | 3.3 |
 | Diagonals | 25.4 × 1.65 mm | 11.31 | 3.8 |
-| **One truss** | | 46.97 | **16.8** |
-| **Both trusses** | | | **33.7** |
+| One truss | | 46.97 | 16.8 |
+| Both trusses | | | 33.7 |
 
 ## Design iterations
 
@@ -157,13 +157,13 @@ Mass = ρ × A × length for each group of members.
 | 1 | Truss A in steel, h = 2.5 m (first guess) | 100.0 | 7.3 |
 | 2 | Same truss in aluminum | 34.4 | 20.6 |
 | 3 | Aluminum, h = 2.0 m, all members 1" tube | 31.2 | 28.4 ✗ |
-| 4 | **Same, top chord upsized to 1.25" (final)** | **33.7** | 24.9 |
+| 4 | Same, top chord upsized to 1.25" (final) | 33.7 | 24.9 |
 | – | Truss B in aluminum, h = 2.0 m | 36.3 | 23.3 |
 
-- **1 → 2:** Switching from steel to aluminum cut the weight to about a third. Every member was already the smallest tube,
+- 1 → 2: Switching from steel to aluminum cut the weight to about a third. Every member was already the smallest tube,
   so the lighter material won.
-- **2 → 3:** Making the truss shorter (2.5 m → 2 m) shortened the members, but the truss then sagged 28.4 mm, over the limit.
-- **3 → 4:** Making only the top chord one size bigger fixed the deflection (24.9 mm) for 2.5 kg more.
+- 2 → 3: Making the truss shorter (2.5 m → 2 m) shortened the members, but the truss then sagged 28.4 mm, over the limit.
+- 3 → 4: Making only the top chord one size bigger fixed the deflection (24.9 mm) for 2.5 kg more.
 - Truss B was heavier because it needed bigger members to stay under the deflection limit.
 
 ![Iteration comparison]({{ "/assets/images/truss-bridge/iterations.png" | relative_url }})
@@ -174,13 +174,7 @@ Mass = ρ × A × length for each group of members.
 
 Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
-- **Top chord and end posts:** 1.25" × 0.065" tube
-- **All other members:** 1" × 0.065" tube
+- Top chord and end posts: 1.25" × 0.065" tube
+- All other members: 1" × 0.065" tube
 
 The design meets every requirement: lowest FS = 3.36, deflection = 24.9 mm, mass = 33.7 kg.
-
-## Code
-
-[`truss.py`]({{ "/assets/code/truss-bridge/truss.py" | relative_url }}) solves the member forces, the deflection and the member sizes.
-[`figures.py`]({{ "/assets/code/truss-bridge/figures.py" | relative_url }}) makes the figures.
-[`verify.py`]({{ "/assets/code/truss-bridge/verify.py" | relative_url }}) checks the results with a second method.
