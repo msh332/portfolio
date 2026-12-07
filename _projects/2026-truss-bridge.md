@@ -145,6 +145,8 @@ Mass = ρ × A × length for each group of members.
 
 ## Final design
 
+![Final design with member sizes]({{ "/assets/images/truss-bridge/hw-final-design.jpg" | relative_url }})
+
 Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
 - Top chord and end posts: 1.25" × 0.065" tube
