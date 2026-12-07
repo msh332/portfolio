@@ -182,13 +182,6 @@ Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
 The design meets every requirement: lowest FS = 3.36, deflection = 24.9 mm, mass = 33.7 kg.
 
-**Recommendations**
-
-- This design was checked for stress (yielding), as the assignment asks. A real bridge would also need a **buckling** check
-  for the compression members (top chord and end posts). These thin tubes would need to be larger to pass it.
-- If a crowd stands on only half the bridge, every member still has FS ≥ 5.
-- Add bracing between the two trusses and use bolted connections, since welding weakens 6061-T6 aluminum.
-
 ## Code
 
 [`truss.py`]({{ "/assets/code/truss-bridge/truss.py" | relative_url }}) solves the member forces, the deflection and the member sizes.
