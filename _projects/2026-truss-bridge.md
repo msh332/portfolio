@@ -161,8 +161,6 @@ Mass = ρ × A × length for each group of members.
 - 3 → 4: Making only the top chord one size bigger fixed the deflection (24.9 mm) for 2.5 kg more.
 - Truss B was heavier because it needed bigger members to stay under the deflection limit.
 
-![Iteration comparison]({{ "/assets/images/truss-bridge/iterations.png" | relative_url }})
-
 ## Final design
 
 ![Final design]({{ "/assets/images/truss-bridge/final-design.png" | relative_url }})
