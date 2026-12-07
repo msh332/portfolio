@@ -65,9 +65,7 @@ I used the method of joints, starting at L0, and checked the middle of the truss
 
 ![Handwritten method of sections at midspan]({{ "/assets/images/truss-bridge/hw4-sections.jpg" | relative_url }})
 
-I then solved the rest of the 21 members the same way. The diagram shows which members are in tension and which are in compression.
-
-![Members in tension and compression]({{ "/assets/images/truss-bridge/hw-tension-compression.jpg" | relative_url }})
+I then solved the rest of the 21 members the same way.
 
 The bottom chord and diagonals are in tension. The top chord, end posts and verticals L2U2 and L4U4 are in compression.
 Verticals L1U1 and L5U5 are in tension, and the middle vertical L3U3 carries almost no force.
@@ -118,7 +116,9 @@ $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
 ![Handwritten unit-load deflection calculation]({{ "/assets/images/truss-bridge/hw6-deflection.jpg" | relative_url }})
 
-![Unit-load forces]({{ "/assets/images/truss-bridge/unit-load-forces.png" | relative_url }})
+Members in tension and compression under the 1 N load at L3:
+
+![Members in tension and compression under the 1 N load]({{ "/assets/images/truss-bridge/hw-tension-compression.jpg" | relative_url }})
 
 | Members | n | N·n·L/(AE) (mm) |
 |---|---|---|
