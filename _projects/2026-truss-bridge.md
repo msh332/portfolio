@@ -76,10 +76,6 @@ Aluminum is about one third as dense as steel. I compared both, and the aluminum
 
 Shape: round tubes. They are light, come in standard sizes, and are easy to connect.
 
-Stress check for every member (FS = 2):
-
-$$\sigma = \frac{\lvert N \rvert}{A} \le \frac{\sigma_y}{2} = 138 \text{ MPa}$$
-
 The forces are small, so even the smallest standard tube (1" × 0.065", A = 123 mm²) passes with room to spare.
 What set the final size was deflection (see below): with every member at the smallest tube, the truss sagged 28.4 mm,
 over the 25 mm limit. Making the top chord one size bigger (1.25" × 0.065") brought it down to 24.9 mm.
