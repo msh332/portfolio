@@ -136,8 +136,6 @@ $$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
 **Midspan deflection = 24.9 mm, below the 25 mm limit ✓**
 
-![Deflected shape]({{ "/assets/images/truss-bridge/deflected-shape.png" | relative_url }})
-
 ## Mass
 
 Mass = ρ × A × length for each group of members.
