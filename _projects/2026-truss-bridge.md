@@ -61,8 +61,6 @@ I used the method of joints, starting at L0, and checked the middle of the truss
 
 ![Handwritten method of joints at L0, L1 and U1]({{ "/assets/images/truss-bridge/hw3-joints.jpg" | relative_url }})
 
-![Joint FBDs]({{ "/assets/images/truss-bridge/fbd-joints.png" | relative_url }})
-
 ![Handwritten method of sections at midspan]({{ "/assets/images/truss-bridge/hw4-sections.jpg" | relative_url }})
 
 I then solved the rest of the 21 members the same way.
