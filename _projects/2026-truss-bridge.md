@@ -110,9 +110,6 @@ Every member meets FS ≥ 2. The highest stress is in bottom chord L2L3:
 ## Deflection (unit-load method)
 
 To find the deflection at the middle joint L3, I applied a 1 N load there and found the force *n* in every member.
-Then:
-
-$$\delta = \sum \frac{N\, n\, L}{A\, E}$$
 
 ![Handwritten unit-load deflection calculation]({{ "/assets/images/truss-bridge/hw6-deflection.jpg" | relative_url }})
 
