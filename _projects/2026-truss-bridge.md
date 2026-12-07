@@ -32,8 +32,6 @@ My final design is a **truss with verticals and diagonals, 2 m tall, made of alu
 
 I compared two truss layouts.
 
-![Concept sketches]({{ "/assets/images/truss-bridge/concepts.png" | relative_url }})
-
 ![Handwritten initial sketches and rigidity check]({{ "/assets/images/truss-bridge/hw1-geometry.jpg" | relative_url }})
 
 I chose **Truss A**. Its diagonals slope down toward the middle, so they are in **tension**, and it came out lighter than Truss B in my comparison.
