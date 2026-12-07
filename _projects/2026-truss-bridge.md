@@ -10,9 +10,6 @@ image: /assets/images/truss-bridge/final-design.png
 imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord, green verticals and orange diagonals
 ---
 
-<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
-
 ## Summary
 
 The goal was to design the two trusses for a 12 m pedestrian bridge using as little material as possible.
@@ -49,11 +46,6 @@ The deck passes this load to the bottom joints: 2.5 kN at each inner joint and 1
 The weight of the members is added at their end joints.
 
 ![Handwritten free-body diagram and support reactions]({{ "/assets/images/truss-bridge/hw2-loads.jpg" | relative_url }})
-
-![Global FBD]({{ "/assets/images/truss-bridge/fbd-global.png" | relative_url }})
-
-Because the truss and loads are symmetric: $$A_x = 0$$ and $$A_y = B_y = 7.58$$ kN
-(7.5 kN from pedestrians plus 0.08 kN from self-weight).
 
 ## Member forces
 
