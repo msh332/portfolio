@@ -33,12 +33,6 @@ I compared two truss layouts.
 
 I chose Truss A. Its diagonals slope down toward the middle, so they are in tension, and it came out lighter than Truss B in my comparison.
 
-- 6 panels of 2 m, so the diagonals are at 45°
-- Pin support at L0, roller at L6
-- Rigidity check: m + r = 21 + 3 = 24 = 2j (j = 12), so the truss is statically determinate and rigid
-
-![Dimensioned drawing]({{ "/assets/images/truss-bridge/dimensioned-drawing.png" | relative_url }})
-
 ## Loads and reactions
 
 The 30 kN load is split evenly between the two trusses, so each truss carries 15 kN = 1.25 kN/m.
