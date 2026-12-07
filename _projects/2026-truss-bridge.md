@@ -6,8 +6,8 @@ technologies:
   - Statics
   - Unit-load method
 featured: true
-image: /assets/images/truss-bridge/final-design.png
-imagealt: Elevation of a 12 meter truss with a red top chord, blue bottom chord, green verticals and orange diagonals
+image: /assets/images/truss-bridge/hero.jpg
+imagealt: Hand-drawn 12 meter truss with verticals and diagonals, 2 m tall, on a pin and a roller
 ---
 
 ## Summary
@@ -144,8 +144,6 @@ Mass = ρ × A × length for each group of members.
 - Truss B was heavier because it needed bigger members to stay under the deflection limit.
 
 ## Final design
-
-![Final design]({{ "/assets/images/truss-bridge/final-design.png" | relative_url }})
 
 Two 12 m trusses (Truss A), 2 m tall, in 6061-T6 aluminum tubes:
 
