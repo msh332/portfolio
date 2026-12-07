@@ -128,7 +128,7 @@ Members in tension and compression under the 1 N load at L3:
 | Verticals L1U1, L3U3, L5U5 | 0 | 0 |
 | Total | | 24.9 |
 
-Midspan deflection = 24.9 mm, below the 25 mm limit ✓
+Midspan deflection = 24.9 mm, below the 25 mm limit
 
 ## Mass
 
@@ -151,7 +151,7 @@ Mass = ρ × A × length for each group of members.
 |---|---|---|---|
 | 1 | Truss A in steel, h = 2.5 m (first guess) | 100.0 | 7.3 |
 | 2 | Same truss in aluminum | 34.4 | 20.6 |
-| 3 | Aluminum, h = 2.0 m, all members 1" tube | 31.2 | 28.4 ✗ |
+| 3 | Aluminum, h = 2.0 m, all members 1" tube | 31.2 | 28.4 (over limit) |
 | 4 | Same, top chord upsized to 1.25" (final) | 33.7 | 24.9 |
 | – | Truss B in aluminum, h = 2.0 m | 36.3 | 23.3 |
 
